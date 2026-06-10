@@ -1,18 +1,30 @@
 #include <iostream>
+#include <cstdio>
+using namespace std;
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void task1() {
+    FILE* fp = nullptr;
 
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    //fopen_s(&fp, "task1.bin", "wb"); //VS
+    fp = fopen("task1.bin", "wb"); //CLion, Online
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
-
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+    if (fp == nullptr) {
+        cout << "Error: not opened!\n";
+        return;
     }
 
+    for (int i = 1; i <= 30; ++i) {
+        fwrite(&i, sizeof(int), 1, fp);
+    }
+    fclose(fp);
+    cout << "Saved!\n";
+}
+
+
+int main() {
+
+    task1();
+
+
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
